@@ -35,9 +35,36 @@ pnpm-debug.log*
 **/pip-log.txt
 **/.pytest_cache/
 **/.mypy_cache/
+**/.ruff_cache/
+**/.tox/
 **/.coverage
 coverage.xml
 *.zip
+
+# Python coverage reports
+htmlcov/
+
+# ChromaDB runtime data
+**/chroma_db/
+**/chroma_db/**
+**/chroma.sqlite3
+**/index/
+
+# Local databases
+*.sqlite
+*.sqlite3
+*.db
+
+# AI-generated artifacts
+**/models/
+**/vectorstore/
+**/embeddings/
+**/cache/
+
+# Runtime files
+logs/
+tmp/
+temp/
 
 # Docker
 docker-compose.override.yml
