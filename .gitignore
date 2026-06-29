@@ -90,6 +90,8 @@ desktop.ini
 *.env
 *.env.*
 *.local
+!.env.example
+!**/.env.example
 
 # Nested backend repository metadata should not be added to the root repo
 intelligent-change-management/.git/

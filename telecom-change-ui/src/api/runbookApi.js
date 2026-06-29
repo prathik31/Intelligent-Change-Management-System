@@ -1,6 +1,7 @@
 import axios from './axios'
 
-const RUNBOOK_BASE = 'http://localhost:9096/v1/runbooks'
+const RUNBOOK_API = import.meta.env.VITE_RUNBOOK_API || 'http://localhost:9096'
+const RUNBOOK_BASE = `${RUNBOOK_API}/v1/runbooks`
 
 export const fetchEligibleCRs = async () => {
   const response = await axios.get(`${RUNBOOK_BASE}/eligible-crs`)
