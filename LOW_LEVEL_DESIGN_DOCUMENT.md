@@ -433,7 +433,7 @@ spring:
   datasource:
     url: ${DB_URL:jdbc:mysql://localhost:3306/icm_auth_db}
     username: ${DB_USER:root}
-    password: ${DB_PASSWORD:password}
+     password: ${DB_PASSWORD:1234}
     driver-class-name: com.mysql.cj.jdbc.Driver
   jpa:
     hibernate:
@@ -1615,7 +1615,7 @@ Failure Scenarios:
 
 ```yaml
 # Database
-DATABASE_URL=mysql://localhost:3306/icm_risk_db
+ DATABASE_URL=mysql://localhost:3306/icm_db
 DATABASE_USER=root
 DATABASE_PASSWORD=password
 

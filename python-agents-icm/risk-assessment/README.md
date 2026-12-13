@@ -179,7 +179,7 @@ RISK_ASSESSMENT_TOPIC=ai.risk.completed
 DLQ_TOPIC=risk-assessments-dlq
 
 # Database Configuration
-MYSQL_URL=mysql+pymysql://root:root@localhost:3306/icm_risk_db
+MYSQL_URL=mysql+pymysql://root:1234@localhost:3306/icm_db
 
 # LLM Configuration (Groq)
 GROQ_API_KEY=gsk_your_actual_key_here
@@ -199,7 +199,7 @@ LOG_LEVEL=INFO
 
 ```powershell
 # Option A: Use Docker (recommended for local dev)
-docker run --name mysql_icm -e MYSQL_ROOT_PASSWORD=root -p 3306:3306 -d mysql:8.0
+docker run --name mysql_icm -e MYSQL_ROOT_PASSWORD=1234 -e MYSQL_DATABASE=icm_db -p 3306:3306 -d mysql:8.0
 
 # Option B: Use existing MySQL instance
 # Update MYSQL_URL in .env accordingly
@@ -209,7 +209,7 @@ python -m risk-assessment.persistence.init_db
 ```
 
 This creates:
-- `icm_risk_db` database
+- `icm_db` database
 - `risk_assessments` table (main assessment records)
 - `grounding_evidence` table (historical evidence)
 - `event_audit` table (audit trail)
@@ -508,7 +508,7 @@ docker-compose exec kafka kafka-console-consumer.sh \
 
 ### View MySQL Data
 ```bash
-mysql -u root -p icm_risk_db
+mysql -u root -p icm_db
 
 SELECT * FROM risk_assessments ORDER BY created_at DESC LIMIT 5;
 SELECT * FROM grounding_evidence ORDER BY created_at DESC LIMIT 5;

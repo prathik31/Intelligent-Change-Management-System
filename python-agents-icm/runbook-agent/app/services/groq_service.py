@@ -12,7 +12,7 @@ client = Groq(
     api_key=os.getenv("GROQ_API_KEY")
 )
 
-MODEL_NAME = "llama-3.3-70b-versatile"
+MODEL_NAME = os.getenv("GROQ_MODEL", "openai/gpt-oss-20b")
 
 
 SYSTEM_PROMPT = """
@@ -122,6 +122,16 @@ def generate_runbook_response(
     vendor_guidance
 ):
 
+    # Keep free-tier Groq requests below the account TPM limit.
+    request_data = dict(request_data)
+    risk_assessment = dict(request_data.get("risk_assessment", {}))
+    for field in ("executive_summary", "technical_analysis", "cab_guidance"):
+        risk_assessment.pop(field, None)
+    request_data["risk_assessment"] = risk_assessment
+    rag_context = rag_context[:5000]
+    topology_summary = topology_summary[:3000]
+    vendor_guidance = vendor_guidance[:3000]
+
     prompt = f"""
 CHANGE REQUEST DETAILS:
 
@@ -180,6 +190,7 @@ JSON Schema:
         model=MODEL_NAME,
         temperature=0.2,
         timeout=180,
+        max_tokens=2000,
         response_format={
             "type": "json_object"
         },

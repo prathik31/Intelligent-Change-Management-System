@@ -1,5 +1,6 @@
 package com.telecom.approval_service.repository;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
@@ -17,4 +18,6 @@ public interface ApprovalFlowRepository extends JpaRepository<ApprovalFlow, Long
 	List<ApprovalFlow> findByStatus(String status);
 
 	List<ApprovalFlow> findByStatusIn(List<String> statuses);
+
+    List<ApprovalFlow> findCreatedBefore(LocalDateTime tenday);
 }

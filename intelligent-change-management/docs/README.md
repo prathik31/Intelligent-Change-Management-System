@@ -150,13 +150,13 @@ java -version
 **Docker (Recommended):**
 ```bash
 docker run --name mysql-icm \
-  -e MYSQL_ROOT_PASSWORD=Contract@1968 \
+   -e MYSQL_ROOT_PASSWORD=1234 \
   -e MYSQL_DATABASE=icm_db \
   -p 3306:3306 \
   -d mysql:8.0
 
 # Verify
-docker exec mysql-icm mysql -u root -pContract@1968 -e "SHOW DATABASES;"
+docker exec mysql-icm mysql -u root -p1234 -e "SHOW DATABASES;"
 ```
 
 ### Kafka Setup
@@ -654,7 +654,7 @@ All services use `application.yml` or `application.properties` for configuration
 # Database
 spring.datasource.url: jdbc:mysql://localhost:3306/icm_db
 spring.datasource.username: root
-spring.datasource.password: Contract@1968
+ spring.datasource.password: 1234
 
 # Kafka
 spring.kafka.bootstrap-servers: localhost:9092
@@ -681,7 +681,7 @@ jwt.expiration: 86400000
 docker ps | grep mysql
 
 # Verify credentials
-docker exec mysql-icm mysql -u root -pContract@1968 -e "SHOW DATABASES;"
+docker exec mysql-icm mysql -u root -p1234 -e "SHOW DATABASES;"
 ```
 
 **Kafka not responding:**
@@ -704,8 +704,8 @@ docker exec kafka kafka-topics --bootstrap-server localhost:9092 --list
 All services initialize schema automatically via `schema.sql`. If errors occur:
 ```bash
 # Manually create database and grant permissions
-mysql -u root -pContract@1968 -e "CREATE DATABASE IF NOT EXISTS icm_db;"
-mysql -u root -pContract@1968 -e "GRANT ALL ON icm_db.* TO 'root'@'localhost';"
+mysql -u root -p1234 -e "CREATE DATABASE IF NOT EXISTS icm_db;"
+mysql -u root -p1234 -e "GRANT ALL ON icm_db.* TO 'root'@'localhost';"
 ```
 
 ---

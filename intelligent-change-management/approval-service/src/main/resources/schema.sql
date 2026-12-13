@@ -16,10 +16,14 @@ CREATE TABLE IF NOT EXISTS approval_decision (
   flow_id VARCHAR(36) NOT NULL,
   approver_user_id VARCHAR(255),
   approver_role VARCHAR(50),
+  approver_email VARCHAR(255),
   outcome VARCHAR(50) NOT NULL,
   comment TEXT,
   decision_at TIMESTAMP NOT NULL,
   CONSTRAINT fk_approval_flow FOREIGN KEY (flow_id) REFERENCES approval_flow(flow_id),
   INDEX idx_flow_id (flow_id)
 );
+
+ALTER TABLE approval_decision
+  ADD COLUMN IF NOT EXISTS approver_email VARCHAR(255) AFTER approver_role;
 

@@ -7,11 +7,11 @@ spring:
   datasource:
     url: jdbc:mysql://localhost:3306/icm_db
     username: root
-    password: Contract@1968
+    password: 1234
     driver-class-name: com.mysql.cj.jdbc.Driver
   jpa:
     hibernate:
-      ddl-auto: none
+      ddl-auto: update
     show-sql: true
     properties:
       hibernate:
@@ -21,11 +21,11 @@ logging:
   level:
     org.hibernate.SQL: DEBUG
     org.hibernate.orm.jdbc.bind: TRACE
-  sql:
-    init:
-      mode: always
-      schema-locations: classpath:schema.sql
-      continue-on-error: true
+sql:
+  init:
+    mode: always
+    schema-locations: classpath:schema.sql
+    continue-on-error: true
 
 server:
   port: 9096

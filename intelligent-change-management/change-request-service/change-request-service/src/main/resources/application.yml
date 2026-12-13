@@ -8,7 +8,7 @@ spring:
     username:
       root
     password:
-      Contract@1968
+      1234
   jpa:
     hibernate:
       ddl-auto:

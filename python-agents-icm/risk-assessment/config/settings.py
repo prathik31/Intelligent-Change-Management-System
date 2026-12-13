@@ -32,10 +32,14 @@ class Settings(
     )
 
     MYSQL_URL: str = (
-        "mysql+pymysql://root:Contract%401968@localhost/icm_risk_intelligence"
+        "mysql+pymysql://root:1234@localhost:3306/icm_db"
     )
 
     GROQ_API_KEY: str
+
+    GROQ_MODEL: str = (
+        "openai/gpt-oss-20b"
+    )
 
     MODEL_PATH: str = (
         "models/"

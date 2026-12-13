@@ -99,12 +99,10 @@ def generate_runbook(
             datetime.utcnow().isoformat(),
 
         "title":
-            llm_response["title"],
+            llm_response.get("title", f"Runbook for {request.title}"),
 
         "estimated_duration_mins":
-            llm_response[
-                "estimated_duration_mins"
-            ],
+            llm_response.get("estimated_duration_mins", 0),
 
         "risk_level":
             request.risk_assessment.risk_level,
@@ -113,35 +111,31 @@ def generate_runbook(
             request.risk_assessment.blast_radius,
 
         "risk_notes":
-            llm_response["risk_notes"],
+            llm_response.get("risk_notes", ""),
 
         "pre_checks":
-            llm_response["pre_checks"],
+            llm_response.get("pre_checks", []),
 
         "execution_steps":
-            llm_response["execution_steps"],
+            llm_response.get("execution_steps", []),
 
         "validation_steps":
-            llm_response["validation_steps"],
+            llm_response.get("validation_steps", []),
 
         "rollback_steps":
-            llm_response["rollback_steps"],
+            llm_response.get("rollback_steps", []),
 
         "monitoring_guidance":
-            llm_response[
-                "monitoring_guidance"
-            ],
+            llm_response.get("monitoring_guidance", []),
 
         "escalation_conditions":
-            llm_response[
-                "escalation_conditions"
-            ],
+            llm_response.get("escalation_conditions", []),
 
         "rag_sources":
             rag_sources,
 
         "generated_by":
-            "llama-3.3-70b-versatile"
+            "openai/gpt-oss-20b"
     }
 
     return final_response

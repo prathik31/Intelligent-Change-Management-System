@@ -49,6 +49,11 @@ htmlcov/
 **/chroma_db/**
 **/chroma.sqlite3
 **/index/
+# ChromaDB backups
+**/chroma_db.backup-*/
+
+# Local tools
+**/.tools/
 
 # Local databases
 *.sqlite

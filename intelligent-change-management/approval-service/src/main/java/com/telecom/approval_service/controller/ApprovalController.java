@@ -20,6 +20,7 @@ import com.telecom.approval_service.dto.ApprovalDecisionRequestDTO;
 import com.telecom.approval_service.dto.ApprovalDetailsDTO;
 import com.telecom.approval_service.dto.PendingApprovalDTO;
 import com.telecom.approval_service.dto.TestApprovalRequestDTO;
+import com.telecom.approval_service.entity.ApprovalFlow;
 import com.telecom.approval_service.kafka.event.CrRiskConfirmedEvent;
 import com.telecom.approval_service.service.ApprovalWorkflowService;
 
@@ -118,7 +119,21 @@ public class ApprovalController {
 
 	private String getRole(HttpServletRequest request) {
 		Object role = request.getAttribute("role");
-		return role == null ? null : role.toString();
+		if (role != null) {
+			return role.toString();
+		}
+
+		Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+		if (authentication == null) {
+			return null;
+		}
+
+		return authentication.getAuthorities().stream()
+				.map(authority -> authority.getAuthority())
+				.filter(authority -> authority.startsWith("ROLE_"))
+				.map(authority -> authority.substring(5))
+				.findFirst()
+				.orElse(null);
 	}
 
 	private String validateApproverOrAdmin(HttpServletRequest request) {
@@ -154,5 +169,11 @@ public class ApprovalController {
 		if (role == null || (!"APPROVER".equals(role) && !"ADMIN".equals(role))) {
 			throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Access denied");
 		}
+	}
+
+	@GetMapping("/feature")
+	public ResponseEntity<List<ApprovalFlow>> getIDMore10(){
+		List<ApprovalFlow> approvalFlows=approvalWorkflowService.getIDMore10();
+		return ResponseEntity.ok(approvalFlows);
 	}
 }

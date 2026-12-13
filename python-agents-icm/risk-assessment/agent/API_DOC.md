@@ -4,7 +4,7 @@ Location: risk-assessment/agent
 
 ## Overview
 - Framework: FastAPI (see [risk-assessment/agent/main.py](risk-assessment/agent/main.py#L1))
-- DB: MySQL via SQLAlchemy. Connection string in [risk-assessment/config/settings.py](risk-assessment/config/settings.py#L1) as `MYSQL_URL` (example: `mysql+pymysql://.../icm_risk_intelligence`).
+ - DB: MySQL via SQLAlchemy. Connection string in [risk-assessment/config/settings.py](risk-assessment/config/settings.py#L1) as `MYSQL_URL` (example: `mysql+pymysql://root:1234@localhost:3306/icm_db`).
 
 ## Endpoints
 

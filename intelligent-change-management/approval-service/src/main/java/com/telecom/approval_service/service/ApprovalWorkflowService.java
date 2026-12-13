@@ -190,4 +190,9 @@ public class ApprovalWorkflowService {
 			return null;
 		}
 	}
+
+	public List<ApprovalFlow> getIDMore10() {
+		LocalDateTime tenday=LocalDateTime.now().minusDays(10);
+		return approvalFlowRepository.findCreatedBefore(tenday);
+	}
 }
